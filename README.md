@@ -3,11 +3,12 @@
 一个基于本地 CLI agent 的 supervisor 项目。
 
 当前实现不是直接调用 OpenAI API key，而是把本机已经登录的 `codex`、`gemini`、`copilot`
-接进 vendored 的 `openai-agents-python`，再由一个 supervisor agent 统一调度。
+接进作为 submodule 管理的 `openai-agents-python` fork，再由一个 supervisor agent 统一调度。
 
 ## 重要说明
 
 本项目**必须**依赖仓库内的 [openai-agents-python](./openai-agents-python) 源码版本。
+这个目录现在以 git submodule 方式管理。
 
 这不是未修改的官方 upstream，而是一个 fork 出来的特殊版本，额外包含了本项目依赖的能力：
 
@@ -40,9 +41,11 @@
 - [.env.example](./.env.example)
   项目级环境变量样例。
 - [pyproject.toml](./pyproject.toml)
-  根项目依赖配置，强制把 vendored fork 作为 editable 源码依赖安装。
+  根项目依赖配置，强制把 submodule 里的 fork 作为 editable 源码依赖安装。
+- [.gitmodules](./.gitmodules)
+  根项目对子模块的声明，固定 `openai-agents-python` 的来源。
 - [openai-agents-python](./openai-agents-python)
-  vendored `openai-agents-python` fork，已经原生支持 `cli/...` provider、ACP、公开
+  以 submodule 管理的 `openai-agents-python` fork，已经原生支持 `cli/...` provider、ACP、公开
   `CLITransport` 配置面。
 
 ## 运行前提
@@ -64,14 +67,15 @@
 
 ```bash
 cd /path/to/s4upervisor
+git submodule update --init --recursive
 python3 -m venv .venv
 source .venv/bin/activate
 uv sync --active
 ```
 
 这一步很关键：根项目的 [pyproject.toml](./pyproject.toml) 已经把 `openai-agents` 指向
-`./openai-agents-python`。也就是说，这里安装的是当前仓库里的 fork 源码，不是从 PyPI
-下载一个“看起来版本号一样”的官方包。
+`./openai-agents-python`，而这个目录本身又是 fork submodule。也就是说，这里安装的是
+当前仓库里声明的 fork 源码，不是从 PyPI 下载一个“看起来版本号一样”的官方包。
 
 如果只想确保 vendored SDK 被当前虚拟环境使用，也可以执行：
 

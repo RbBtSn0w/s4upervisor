@@ -1,7 +1,7 @@
 [project]
 name = "s4upervisor"
 version = "0.1.0"
-description = "Local CLI supervisor wired to a forked vendored openai-agents SDK checkout"
+description = "Local CLI supervisor wired to a forked openai-agents SDK submodule"
 requires-python = ">=3.13"
 dependencies = ["openai-agents"]
 
@@ -9,5 +9,5 @@ dependencies = ["openai-agents"]
 package = false
 
 [tool.uv.sources]
-# This project must use the local forked SDK checkout rather than a stock PyPI build.
+# This project must use the local forked SDK submodule rather than a stock PyPI build.
 openai-agents = { path = "openai-agents-python", editable = true }
