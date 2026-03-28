@@ -1,0 +1,4 @@
+[submodule "openai-agents-python"]
+	path = openai-agents-python
+	url = https://github.com/RbBtSn0w/openai-agents-python.git
+	branch = main
